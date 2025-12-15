@@ -1,7 +1,7 @@
+#include "style.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "style.h"
 #include "path.h"
 #include "dosutil.h"
 #include "sutil.h"
@@ -18,8 +18,8 @@ static struct {             /* main adt for a stack */
      char val[MAXSTACK];    /* the stack itself */
      } stack;
 
-static char pathbuf[MAX_PATH+8]; /* temporay space put out here to */
-                                 /* spare program's stack */
+static char pathbuf[_MAX_PATH + 8]; /* temporay space put out here to */
+                                    /* spare program's stack */
 
 /* A utility to convert a relative pathname to an absolute pathname.
  * It supports '.' and '..' constructs, but is not a complete filename 
@@ -54,7 +54,7 @@ static int     top( void );
 char *AbsPath( char *abspathp,  /* (Input - Output) absolute pathname      */
                char *relpathp ) {/* (Input) - relative or absolute pathname */
      char *bufp = pathbuf;
-     short slen;
+     size_t slen;
      
      if (relpathp == NULL)
         return NULL;
@@ -64,7 +64,7 @@ char *AbsPath( char *abspathp,  /* (Input - Output) absolute pathname      */
      if (abspathp != NULL)
          *abspathp = NULCHR;          /* set to nul string */
          
-     bufp = getcwd( bufp, MAX_PATH );       /* get the current dir */
+     bufp = _getcwd( bufp, MAX_PATH );       /* get the current dir */
       
      if (*relpathp == BSLASH) {       /* got root path on current drive */ 
           pathbuf[2] = NULCHR;        /* terminate string after drive spec */
@@ -82,7 +82,7 @@ char *AbsPath( char *abspathp,  /* (Input - Output) absolute pathname      */
      else         /* assume it's a relative path - bufp = current dir */
           bufp = CatPath( bufp, relpathp );
  
-     bufp = Compress( strupr( bufp )); /* all uppercase */
+     bufp = Compress( _strupr( bufp )); /* all uppercase */
      if (bufp == NULL)                 /* a problem detected */
           return( NULL );
      
@@ -187,7 +187,7 @@ BOOLEAN stkempty( void ) {                        /* is stack empty */
 /* ******************************************************************** */
    
 void push( char c ) {                    /* push the char on to the stack */
-     if (stack.top < MAXSTACK)
+     if (stack.top < MAXSTACK - 1)
           stack.val[++stack.top] = c;
      return;
      }

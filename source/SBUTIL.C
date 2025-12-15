@@ -1,3 +1,4 @@
+#include "style.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <conio.h>
@@ -5,7 +6,6 @@
 #include <io.h>
 #include <malloc.h>
 #include <string.h>
-#include "style.h"
 #include "sbfutil.h"
 #include "sbutil.h"
 
@@ -23,7 +23,7 @@ static char DOSChars[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnop"
                          "qrstuvwxyz0123456789_^$~!#%&-{}()@'`";
 
 char *FillNm( char *nm ) {
-    short len;
+    size_t len;
     short ii;
     
     len = strlen(nm);
@@ -137,7 +137,7 @@ char *StrFill( char *s, int c, USHORT len ) {
 char *MakeName( char *path, char *nm ) {
      char *s;
      char *p;
-     USHORT len;
+     size_t len;
      
      if ((s = strrchr( path, '\\' )) == NULL)
           s = path;
@@ -156,7 +156,7 @@ char *MakeName( char *path, char *nm ) {
 void ExpandFName( char *path, char *nm, char *ext ) {
      char *n;
      char *p;
-     USHORT len;
+     size_t len;
      
      if ((n = strrchr( path, '\\' )) == NULL)
           n = path;
@@ -198,4 +198,3 @@ BOOLEAN  NextInst( HITLIST *hl, char *iname ) {
      
      return( FALSE );
      }
-     

@@ -1,3 +1,4 @@
+#include "style.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,7 +8,6 @@
 #include <errno.h>
 #include <sys\types.h>
 #include <sys\stat.h>
-#include "style.h"
 #include "sutil.h"
 #include "bnk.h"
 #include "ibk.h"
@@ -28,7 +28,7 @@ short InitFile( FILEINFO *fip ) {
      
 /* See if file exists */
 
-     if (access( fip->path, 0 ) != 0) { /* doesn't exist */     
+     if (_access( fip->path, 0 ) != 0) { /* doesn't exist */     
           if (fip->mode & O_CREAT)      /* but it's ok to create */
                fip->create = TRUE;
           else {
@@ -39,7 +39,7 @@ short InitFile( FILEINFO *fip ) {
 
 /* Attempt to open/create the file */
 
-     fip->fh = open( fip->path, fip->mode, (S_IREAD | S_IWRITE) );
+     fip->fh = _open( fip->path, fip->mode, (S_IREAD | S_IWRITE) );
      if (fip->fh == -1) {
           sprintf( fip->emsg, "%s: %s\n", strerror( errno ), fip->path ); 
           return( -1 );
@@ -72,7 +72,7 @@ short InitFile( FILEINFO *fip ) {
           else ret = ReadFile( fip, sizeof( SBIFMT ));
           break;
      case LISTFILE: // Ascii List of instruments
-          ret = ReadFile( fip, (USHORT)filelength( fip->fh ));
+          ret = ReadFile( fip, (USHORT)_filelength( fip->fh ));
           break;
      default:
           return( -1 );
@@ -122,8 +122,8 @@ USHORT GetFtype( FILEINFO *fip ) {
      if (fip->ftype == LISTFILE) // already set
           return( fip->ftype );
 
-     lseek( fip->fh, 0L, SEEK_SET ); /* rewind */
-     read( fip->fh, ip, MAXSIG );
+     _lseek( fip->fh, 0L, SEEK_SET ); /* rewind */
+     _read( fip->fh, ip, MAXSIG );
 
      if (strncmp( BNKSIG, ((BNKHDR *)ip)->sig, strlen( BNKSIG )) == 0)
           fip->ftype = BNKFILE;
@@ -170,8 +170,8 @@ short GetNames( FILEINFO *fip ) {
                      return( -1 );
                     }
                fip->infp = bnp;        
-               lseek( fip->fh, bp->offsetIndex, SEEK_SET );
-               if (read( fip->fh, bnp, bp->nrEntry * sizeof( BNKENTRY ))
+               _lseek( fip->fh, bp->offsetIndex, SEEK_SET );
+               if (_read( fip->fh, bnp, bp->nrEntry * sizeof( BNKENTRY ))
                          == -1) {
                     sprintf( fip->emsg, "%s: Reading BNK names.\n", 
                              strerror( ENOMEM ));
@@ -203,7 +203,7 @@ short GetNames( FILEINFO *fip ) {
           }
      else if (fip->ftype == LISTFILE) { // Ascii list of names
           np = (char *)fip->fbuf;
-          fip->nrname = NameCount( fip->fbuf, (USHORT)filelength( fip->fh ));
+          fip->nrname = NameCount( fip->fbuf, (USHORT)_filelength( fip->fh ));
           fip->name = (char **)calloc( fip->nrname, sizeof( char * ));
           if (fip->name == NULL) {
                sprintf( fip->emsg, "%s: Obtaining space for name array.\n", 
@@ -279,8 +279,8 @@ short  ReadFile( FILEINFO *fip, USHORT amount ) {
           return( -1 );
           }
        
-     lseek( fip->fh, 0L, SEEK_SET ); /* rewind */
-     if (read( fip->fh, fip->fbuf, amount ) == -1) {
+     _lseek( fip->fh, 0L, SEEK_SET ); /* rewind */
+     if (_read( fip->fh, fip->fbuf, amount ) == -1) {
           sprintf( fip->emsg, "%s: Obtaining File.\n",
                    strerror( errno ) );
           return( -1 );
@@ -302,8 +302,8 @@ short  ReadBNKInst( FILEINFO *fip, USHORT idx ) {
      dref = bnp->nrReference;
      defofs = bh->offsetTimbre + (dref * sizeof( BNKTIMBRE ));
 
-     lseek( fip->fh, defofs, SEEK_SET ); /* position */
-     if (read( fip->fh, fip->ubuf, sizeof( BNKTIMBRE )) == -1) {
+     _lseek( fip->fh, defofs, SEEK_SET ); /* position */
+     if (_read( fip->fh, fip->ubuf, sizeof( BNKTIMBRE )) == -1) {
           sprintf( fip->emsg, "%s: Obtaining BNK instrument data.\n",
                    strerror( errno ) );
           return( -1 );
@@ -318,8 +318,8 @@ short PutINSInst( FILEINFO *fp, BYTE *buf ) {
      
      BNK2INS( (INSFMT *)(fp->fbuf), (BNKTIMBRE *)buf );
 
-     lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
-     if (write( fp->fh, fp->fbuf, sizeof( INSFMT )) == -1) {
+     _lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
+     if (_write( fp->fh, fp->fbuf, sizeof( INSFMT )) == -1) {
           sprintf( fp->emsg, "%s: Writing INS instrument file.\n",
                    strerror( errno ) );
           return( -1 );
@@ -338,8 +338,8 @@ short PutSBIInst( FILEINFO *fp, BYTE *buf ) {
      BNK2SBI( &sb->snd, (BNKTIMBRE *)buf );
      strcpy( sb->name, fp->curnm );
 
-     lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
-     if (write( fp->fh, sb, sizeof( SBIFMT )) == -1) {
+     _lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
+     if (_write( fp->fh, sb, sizeof( SBIFMT )) == -1) {
           sprintf( fp->emsg, "%s: Writing SBI instrument file.\n",
                    strerror( errno ) );
           return( -1 );
@@ -352,7 +352,8 @@ short PutSBIInst( FILEINFO *fp, BYTE *buf ) {
 /* ////////////////////////////////////////////////////////////////// */    
 /* Translate and Write an IBK instrument */
 
-short PutIBKInst( FILEINFO *fp, BYTE *buf, USHORT oprs ) {
+short PutIBKInst( FILEINFO *fp, BYTE *buf, USHORT oprs )
+{
      IBKFMT   *ib = (IBKFMT *)(fp->fbuf);
      SBTIMBRE *sb;
      USHORT   ii;
@@ -386,8 +387,8 @@ short PutIBKInst( FILEINFO *fp, BYTE *buf, USHORT oprs ) {
 
 /* write the whole file (for now) */
      
-     lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
-     if (write( fp->fh, ib, sizeof( IBKFMT )) == -1) {
+     _lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
+     if (_write( fp->fh, ib, sizeof( IBKFMT )) == -1) {
           sprintf( fp->emsg, "%s: Writing IBK instrument file.\n",
                    strerror( errno ) );
           return( -1 );
@@ -401,7 +402,8 @@ short PutIBKInst( FILEINFO *fp, BYTE *buf, USHORT oprs ) {
 /* ////////////////////////////////////////////////////////////////// */    
 /* Translate and Write a BNK instrument */
      
-short PutBNKInst( FILEINFO *fp, BYTE *buf, USHORT oprs ) {     
+short PutBNKInst( FILEINFO *fp, BYTE *buf, USHORT oprs )
+{     
      BOOLEAN exists;
      USHORT  ii;
 
@@ -434,27 +436,29 @@ short PutBNKInst( FILEINFO *fp, BYTE *buf, USHORT oprs ) {
           (exists ? "Update" : "Append") );
   
      return( 0 );
-     }
+ }
      
 /* ////////////////////////////////////////////////////////////////// */    
      
-short WriteBNKSnd( FILEINFO *fp, BNKTIMBRE *bp, USHORT idx ) {
+short WriteBNKSnd( FILEINFO *fp, BNKTIMBRE *bp, USHORT idx )
+{
      long sndofs;
 
      sndofs = GetSndOfs( fp, idx );
 
-     lseek( fp->fh, sndofs, SEEK_SET ); /* rewind */
-     if (write( fp->fh, bp, sizeof( BNKTIMBRE )) == -1) {
+     _lseek( fp->fh, sndofs, SEEK_SET ); /* rewind */
+     if (_write( fp->fh, bp, sizeof( BNKTIMBRE )) == -1) {
           sprintf( fp->emsg, "%s: Writing BNK instrument file.\n",
                    strerror( errno ) );
           return( -1 );
           }
      return( 0 );
-     }       
+}       
 
 /* ////////////////////////////////////////////////////////////////// */
 
-short InsertBNKName( FILEINFO *fp, char *nm, USHORT idx ) {
+short InsertBNKName( FILEINFO *fp, char *nm, USHORT idx )
+{
      BNKHDR   *bh = (BNKHDR *)(fp->fbuf);
      BNKENTRY *be = (BNKENTRY *)(fp->infp);
      BNKENTRY temp;
@@ -477,25 +481,26 @@ short InsertBNKName( FILEINFO *fp, char *nm, USHORT idx ) {
      fp->nrname++;
      bh->nrDefined++;
      
-     lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
-     if (write( fp->fh, fp->fbuf, sizeof( BNKHDR )) == -1) {
+     _lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
+     if (_write( fp->fh, fp->fbuf, sizeof( BNKHDR )) == -1) {
           sprintf( fp->emsg, "%s: Writing BNKHDR.\n",
                    strerror( errno ) );
           return( -1 );
           }
 
-     lseek( fp->fh, bh->offsetIndex, SEEK_SET ); /* move to names */
-     if (write( fp->fh, be, (sizeof( BNKENTRY ) * bh->nrEntry)) == -1) {
+     _lseek( fp->fh, bh->offsetIndex, SEEK_SET ); /* move to names */
+     if (_write( fp->fh, be, (sizeof( BNKENTRY ) * bh->nrEntry)) == -1) {
           sprintf( fp->emsg, "%s: Writing BNK Names.\n",
                    strerror( errno ) );
           return( -1 );
           }
      return( 0 );
-     }
+}
 
 /* ////////////////////////////////////////////////////////////////// */
      
-short ExpandBNK( FILEINFO *fp ) {
+short ExpandBNK( FILEINFO *fp )
+{
 	 BNKHDR    *bh = (BNKHDR *)(fp->fbuf);
 	 USHORT 	nrname = bh->nrEntry + BNKNRNAME;
 	 char	  **nmp;
@@ -537,8 +542,8 @@ short ExpandBNK( FILEINFO *fp ) {
                    strerror( ENOMEM ) );
           return( -1 );
           }
-     lseek( fp->fh, bh->offsetTimbre, SEEK_SET ); /* position */
-     if (read( fp->fh, bt, sizeof( BNKTIMBRE ) * bh->nrEntry) == -1) {
+     _lseek( fp->fh, bh->offsetTimbre, SEEK_SET ); /* position */
+     if (_read( fp->fh, bt, sizeof( BNKTIMBRE ) * bh->nrEntry) == -1) {
           sprintf( fp->emsg, "%s: Obtaining BNK instrument data.\n",
                    strerror( errno ) );
           return( -1 );
@@ -546,19 +551,19 @@ short ExpandBNK( FILEINFO *fp ) {
 
 /* Write out the new name array */
 
-     lseek( fp->fh, bh->offsetIndex, SEEK_SET ); /* rewind */
-     if (write( fp->fh, be, (sizeof( BNKENTRY ) * nrname)) == -1) {
+     _lseek( fp->fh, bh->offsetIndex, SEEK_SET ); /* rewind */
+     if (_write( fp->fh, be, (sizeof( BNKENTRY ) * nrname)) == -1) {
           sprintf( fp->emsg, "%s: Writing BNK Names.\n",
                    strerror( errno ) );
           return( -1 );
           }
 
      bh->nrEntry = nrname;
-     bh->offsetTimbre = tell( fp->fh ); 
+     bh->offsetTimbre = _tell( fp->fh ); 
      
 /* now write the timbres back */
      
-     if (write( fp->fh, bt, (sizeof( BNKTIMBRE ) * nrname)) == -1) {
+     if (_write( fp->fh, bt, (sizeof( BNKTIMBRE ) * nrname)) == -1) {
           sprintf( fp->emsg, "%s: Writing BNK Timbres.\n",
                    strerror( errno ) );
           return( -1 );
@@ -567,23 +572,25 @@ short ExpandBNK( FILEINFO *fp ) {
           
 /* finally update the header */
           
-     lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
-     if (write( fp->fh, bh, sizeof( BNKHDR )) == -1) {
+     _lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
+     if (_write( fp->fh, bh, sizeof( BNKHDR )) == -1) {
           sprintf( fp->emsg, "%s: Writing BNKHDR.\n",
                    strerror( errno ) );
           return( -1 );
           }
           
      return( 0 );         
-     }
+}
      
 /* ////////////////////////////////////////////////////////////////// */
 
-void Cleanup( FILEINFO *fip ) {
+void Cleanup( FILEINFO *fip )
+{
 
      if (fip->isopen) {
-          close( fip->fh );
+          _close( fip->fh );
           fip->isopen = FALSE;
           }
      return;
-     }
+}
+

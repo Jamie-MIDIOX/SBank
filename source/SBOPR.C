@@ -1,3 +1,4 @@
+#include "style.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,7 +8,6 @@
 #include <errno.h>
 #include <sys\types.h>
 #include <sys\stat.h>
-#include "style.h"
 #include "bnk.h"
 #include "ibk.h"
 #include "sbank.h"
@@ -205,7 +205,7 @@ void ViewBank( HITLIST *hlp ) {
      FILEINFO *fip = hlp->fi;
     USHORT ii, nrdisp = 0;
      USHORT nCt = 0;
-     int   c;
+     int   c = ' ';
      
      fprintf( stdout, " File: %s\n\n", fip->path );
      
@@ -379,15 +379,15 @@ short DelFromBank( HITLIST *hl ) {
           }
      
      if (fp->ftype & BNKFILE) {          
-          lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
-          if (write( fp->fh, fp->fbuf, sizeof( BNKHDR )) == -1) {
+          _lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
+          if (_write( fp->fh, fp->fbuf, sizeof( BNKHDR )) == -1) {
                sprintf( fp->emsg, "%s: Writing BNKHDR.\n",
                     strerror( errno ) );
                return( -1 );
                }
 
-          lseek( fp->fh, bh->offsetIndex, SEEK_SET ); /* move to names */
-          if (write( fp->fh, fp->infp, (sizeof( BNKENTRY ) * bh->nrEntry))
+          _lseek( fp->fh, bh->offsetIndex, SEEK_SET ); /* move to names */
+          if (_write( fp->fh, fp->infp, (sizeof( BNKENTRY ) * bh->nrEntry))
                == -1) {
                sprintf( fp->emsg, "%s: Writing BNK Names.\n",
                     strerror( errno ) );
@@ -395,8 +395,8 @@ short DelFromBank( HITLIST *hl ) {
                }
           }
      else { /* IBK file */
-          lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
-          if (write( fp->fh, fp->fbuf, sizeof( IBKFMT )) == -1) {
+          _lseek( fp->fh, 0L, SEEK_SET ); /* rewind */
+          if (_write( fp->fh, fp->fbuf, sizeof( IBKFMT )) == -1) {
                sprintf( fp->emsg, "%s: Writing IBK instrument file.\n",
                     strerror( errno ) );
                return( -1 );

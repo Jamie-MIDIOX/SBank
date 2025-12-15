@@ -1,10 +1,10 @@
+#include "style.h"
 #include <stdio.h>
 #include <dos.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys\types.h>
 #include <sys\stat.h>
-#include "style.h"
 #include "path.h"
 #include "dosutil.h"
 
@@ -110,30 +110,13 @@ extern void SetDiskNum( short drv ) {
 
 /* ====================================================================== */
 
-extern BOOLEAN SetFAttr( char *path, UNS attr ) {
-#ifdef __TURBOC__
-     __asm {     
-           mov  ah,0x43
-           mov  al,0x01
-           mov  cx,attr
-           push ds
-           lds  dx,path
-           int  0x21
-           pop  ds
-           jnc  SetFARet
-           }
-     return( FALSE );
-      
-SetFARet:
-     return( TRUE );
-
-#else
+extern BOOLEAN SetFAttr( char *path, UNS attr )
+{
     // Use MS RT func
     if (_dos_setfileattr(path, attr) != 0)
        return FALSE;
     return TRUE;
-#endif
-     }
+}
 
 /* ====================================================================== */
 
@@ -166,37 +149,42 @@ GCDFail:
 /* deletes all files in current directory - BE CAREFUL!                   */
 
 extern BOOLEAN DelFile( char drive ) {
-     struct xfcb {
-	    char xflag;
-	    char res[5];
-	    char attr;
-	    char drv;
-	    char fname[8];
-	    char ext[3];
-	    char rest[25];
-            } XFCB;
-	    
-     short drvnum;
+     char pattern[MAX_PATH];
+     char fname[MAX_PATH];
+     UNS  attr;
+     void *handle;
+     BOOLEAN ok = TRUE;
 
-     drvnum = toupper( drive ) - 'A' + 1; /* convert to number ("A" = 1) */
+     /* Build a search pattern for the drive's current directory */
+     sprintf( pattern, "%c:\\*.*", toupper( drive ) );
 
-     (BYTE)XFCB.xflag = 0x0ff;
-     XFCB.attr = 0;
-     XFCB.drv = (char)drvnum;
-     strncpy( XFCB.fname, "????????", 8);
-     strncpy( XFCB.ext, "???", 3);
-     
-     inregs.h.ah = 0x13;                 /* get current dir - 47H */
-     inregs.x.dx = (unsigned)&XFCB;   /* stick offset in DX */
-        
-     intdos( &inregs, &outregs );
-        
-     if (outregs.h.al == 0x0FF)          /* Some Problem */
-             return( FALSE );
-        
-     return( TRUE );
+     /* Get first entry using the existing wrapper (allocates buffer) */
+     handle = FindFirst_( pattern, &attr, fname );
+     if ( handle == NULL )
+          return( FALSE );
+
+     /* Iterate all entries and remove regular files */
+     do {
+          /* skip '.' and '..' */
+          if ( fname[0] == '.' &&
+               (fname[1] == '\0' || (fname[1] == '.' && fname[2] == '\0')) )
+               continue;
+
+          /* skip directories (DOS directory attribute bit = 0x10) */
+          if ( attr & 0x10 )
+               continue;
+
+          /* build full path and delete */
+          {
+               char path[MAX_PATH];
+               sprintf( path, "%c:\\%s", toupper( drive ), fname );
+               if ( remove( path ) != 0 )
+                    ok = FALSE; /* record failure but continue cleanup */
+          }
+     } while ( FindNext_( handle, &attr, fname ) ); /* FindNext_ frees handle when done */
+
+     return( ok );
      }
-
 /* ====================================================================== */
 extern BOOLEAN FileExist( char *path ) {
      struct stat buff;

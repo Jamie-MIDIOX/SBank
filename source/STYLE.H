@@ -4,6 +4,8 @@
 #ifndef STYLE_H
 #define STYLE_H
 
+#define _CRT_SECURE_NO_WARNINGS
+
 #ifndef TRUE
 #define FALSE      0
 #define TRUE       !FALSE
@@ -22,16 +24,16 @@ typedef unsigned char  BYTE;
 typedef unsigned int   UINT;    /* note: c++ distinguishes between  */
 typedef unsigned int   WORD;
 typedef unsigned long  DWORD;
-typedef char __far *   FARSTR;
-typedef char __far *   LPSTR;
-typedef char __huge *  HPSTR;
+typedef char *         FARSTR;
+typedef char *         LPSTR;
+typedef char *         HPSTR;
 
 #define FAR    __far
 #define NEAR   __near
 #define PASCAL __pascal
 #endif
 
-typedef BYTE __far *   LPBYTE;
+typedef BYTE *         LPBYTE;
 typedef int            BOOLEAN;
 typedef unsigned       UNS;
 typedef unsigned long  ULONG;

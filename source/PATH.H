@@ -7,29 +7,12 @@
 #define  DOT    '.'
 #define  NULCHR '\0'
 
-
-#if defined(__TURBOC__)              /* Borland */
-
-#include <dir.h>
-#define  MAX_PATH   MAXPATH
-#define  MAX_EXT    MAXEXT
-#define  FULNAME    MAXFILE+MAXEXT-1
-
-typedef struct ffblk BRANCH;
-#define attrib ff_attrib
-#define name   ff_name
-#define _dos_findfirst( dp, attr, infp )     findfirst( dp, infp, attr )
-#define _dos_findnext( infp )                findnext( infp )
-
-#else                                /* Microsoft */
-
+/* Microsoft */
 #include <direct.h>
 #define  MAX_PATH   _MAX_PATH
 #define  MAX_EXT    _MAX_EXT
 #define  FULNAME    _MAX_FNAME+_MAX_EXT-1
 typedef  struct find_t BRANCH;
-
-#endif
 
 #define  NORMALF    0x0000
 #define  RDONLYF    0x0001

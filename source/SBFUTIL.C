@@ -1,3 +1,4 @@
+#include "style.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,7 +8,6 @@
 #include <errno.h>
 #include <sys\types.h>
 #include <sys\stat.h>
-#include "style.h"
 #include "bnk.h"
 #include "ibk.h"
 #include "sbank.h"
@@ -390,30 +390,36 @@ void BOP2IOP( INSOPR *ip, BNKOPR *bp ) {
 BOOLEAN LocateBNKName( FILEINFO *fp, char *nm, USHORT *idx ) {
      short lo = 0;
      short hi = fp->nrname-1;
-     short mid, res;
+     short mid = 0, res = 0;
      
-     if (!fp->nrname) { /* no names stored */
-          *idx = 0;
-	  return( FALSE );
-          }
-	  
-     while (lo <= hi) {
-	  mid = (hi+lo+1)/2; /* divide by 2 */
-	  res = stricmp( nm, fp->name[mid] );
-	  if (res > 0) 
-	       lo = mid+1;     /* nm > name */
-          else if (res < 0)
-	       hi = mid-1;     /* nm < name */
-	  else {               /* a match */
-	       *idx = mid;
-	       return( TRUE );
-               }
-          }
-     if (res > 0)
-          *idx = mid+1;
-     else *idx = mid;
-     return( FALSE ); // not found
+     if (!fp->nrname)
+     { /* no names stored */
+        *idx = 0;
+	    return( FALSE );
      }
+	  
+     while (lo <= hi)
+     {
+	    mid = (hi+lo+1)/2; /* divide by 2 */
+	    res = _stricmp( nm, fp->name[mid] );
+	    if (res > 0) 
+	       lo = mid+1;     /* nm > name */
+        else if (res < 0)
+	       hi = mid-1;     /* nm < name */
+	    else
+        {               /* a match */
+	        *idx = mid;
+	        return( TRUE );
+        }
+     }
+
+     if (res > 0)
+        *idx = mid+1;
+     else
+        *idx = mid;
+
+     return( FALSE ); // not found
+ }
 
 /* ////////////////////////////////////////////////////////////////// */
      
@@ -422,7 +428,7 @@ BOOLEAN LocateIBKName( FILEINFO *fp, char *nm, USHORT *idx ) {
      short firstAvail = -1;
      
      for (ii = 0; ii < fp->nrname; ++ii) { /* see if name exists */
-          if (stricmp( nm, fp->name[ii] ) == 0)
+          if (_stricmp( nm, fp->name[ii] ) == 0)
 	       break;
           if (firstAvail == -1) { // not located
                if (*fp->name[ii] == NULCHR)

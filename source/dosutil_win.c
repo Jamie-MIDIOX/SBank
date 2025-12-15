@@ -1,3 +1,8 @@
+/* 
+This file was mostly created by Copilot. It is based on the legacy version, DOSUTIL.C
+*/
+
+#include "style.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -5,22 +10,24 @@
 #include <direct.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <ctype.h>
 #include <errno.h>
-#include "style.h"
 #include "path.h"
 #include "dosutil.h"
 
 /* Windows/CRT implementation of DOS utilities used by SBANK.
    Keeps the same API so higher-level code does not require changes. */
 
-typedef struct {
+typedef struct 
+{
     intptr_t handle;
     struct _finddata_t data;
 } WINBRANCH;
 
 /* The routine mallocs and returns a pointer that encapsulates the
    CRT find handle and data. Returns NULL on error. */
-void *FindFirst_( char *dirp, UNS *attr, char *fname ) {
+void *FindFirst_( char *dirp, UNS *attr, char *fname ) 
+{
     WINBRANCH *branchp;
 
     if (!dirp || !attr || !fname)
@@ -42,7 +49,8 @@ void *FindFirst_( char *dirp, UNS *attr, char *fname ) {
 }
 
 /* Get next entry. Frees the branch pointer when no more entries. */
-BOOLEAN FindNext_( void *buffp, UNS *attr, char *fname ) {
+BOOLEAN FindNext_( void *buffp, UNS *attr, char *fname ) 
+{
     WINBRANCH *branchp;
 
     if (!buffp || !attr || !fname)
@@ -50,7 +58,8 @@ BOOLEAN FindNext_( void *buffp, UNS *attr, char *fname ) {
 
     branchp = (WINBRANCH *)buffp;
 
-    if (_findnext(branchp->handle, &branchp->data) != 0) {
+    if (_findnext(branchp->handle, &branchp->data) != 0) 
+    {
         _findclose(branchp->handle);
         free(branchp);
         return FALSE;
@@ -62,34 +71,39 @@ BOOLEAN FindNext_( void *buffp, UNS *attr, char *fname ) {
 }
 
 /* ChangeDir - uses CRT chdir */
-BOOLEAN ChangeDir( char *path ) {
+BOOLEAN ChangeDir( char *path ) 
+{
     if (path == NULL)
         return FALSE;
-    if (chdir(path) != 0)
+    if (_chdir(path) != 0)
         return FALSE;
     return TRUE;
 }
 
 /* GetCwd_ - Gets current directory into provided buffer */
-char *GetCwd_( char *path ) {
+char *GetCwd_( char *path ) 
+{
     if (path == NULL)
         return NULL;
-    return getcwd(path, MAX_PATH);
+    return _getcwd(path, MAX_PATH);
 }
 
 /* GetDiskNum - A=0, B=1 ... (uses CRT _getdrive) */
-short GetDiskNum( void ) {
+short GetDiskNum( void ) 
+{
     return (short)(_getdrive() - 1);
 }
 
 /* SetDiskNum - set drive (A=0, B=1 ...) */
-void SetDiskNum( short drv ) {
-    _chdrive(drv + 1);
+void SetDiskNum( short drv ) 
+{
+    _chdrive( drv + 1 );
 }
 
 /* SetFAttr - basic mapping for read-only flag; other attributes
    are best handled via SetFileAttributes on Win32 if needed. */
-BOOLEAN SetFAttr( char *path, UNS attr ) {
+BOOLEAN SetFAttr( char *path, UNS attr ) 
+{
     if (path == NULL)
         return FALSE;
 
@@ -107,7 +121,8 @@ BOOLEAN SetFAttr( char *path, UNS attr ) {
 }
 
 /* GetCurDir_ - builds "C:\full\path" for a given drive letter */
-BOOLEAN GetCurDir_( char drive, char *fpath ) {
+BOOLEAN GetCurDir_( char drive, char *fpath ) 
+{
     char dirbuf[MAX_PATH];
     int drvnum;
 
@@ -134,10 +149,9 @@ BOOLEAN GetCurDir_( char drive, char *fpath ) {
    If caller passed a drive letter (e.g. 'C'), implement a safe deletion
    routine. Original DOS FCB behavior is deprecated; provide a conservative
    implementation removing files that match "*.*" in current directory. */
-BOOLEAN DelFile( char drive ) {
+BOOLEAN DelFile( char drive ) 
+{
     char pattern[MAX_PATH];
-    WINBRANCH *branchp;
-    UNS attr;
     char namebuf[MAX_PATH];
     intptr_t handle;
     struct _finddata_t data;
@@ -168,7 +182,8 @@ BOOLEAN DelFile( char drive ) {
 }
 
 /* FileExist - uses stat */
-BOOLEAN FileExist( char *path ) {
+BOOLEAN FileExist( char *path ) 
+{
     struct stat buff;
     if (path == NULL)
         return FALSE;

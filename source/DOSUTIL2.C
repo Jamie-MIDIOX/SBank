@@ -1,7 +1,7 @@
+#include "style.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "style.h"
 #include "path.h"
 #include "sutil.h"
 
@@ -82,4 +82,3 @@ char *BuildPath( char *path, char *drvdir, char *fname, char *ext ) {
      return( StrCatM( path, drvdir, "\\", fname, p, NULL ) );
      }
     
-     

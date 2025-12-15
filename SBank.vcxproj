@@ -9,48 +9,45 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
-
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-E5F6-4789-ABCD-0123456789AB}</ProjectGuid>
     <RootNamespace>SBank</RootNamespace>
     <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
-
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
-
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
-
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-
   <PropertyGroup>
     <TargetName>SBank</TargetName>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
-
   <ItemGroup>
-    <ClCompile Include="SOURCE\**\*.c" />
-    <ClCompile Include="lib\**\*.c" />
+    <ClCompile Include="SOURCE\ABSPATH.C" />
+    <ClCompile Include="SOURCE\DOSUTIL2.C" />
+    <ClCompile Include="SOURCE\dosutil_win.c" />
+    <ClCompile Include="SOURCE\SBANK.C" />
+    <ClCompile Include="SOURCE\SBFIO.C" />
+    <ClCompile Include="SOURCE\SBFUTIL.C" />
+    <ClCompile Include="SOURCE\SBOPR.C" />
+    <ClCompile Include="SOURCE\SBUTIL.C" />
+    <ClCompile Include="SOURCE\SUTIL.C" />
     <ClCompile Include="*.c" />
-    <ClCompile Include="lib\dosutil_win.c" />
     <ClCompile Remove="lib\DOSUTIL.C" />
   </ItemGroup>
-
   <ItemGroup>
     <ClInclude Include="SOURCE\**\*.h" />
     <ClInclude Include="lib\**\*.h" />
     <ClInclude Include="*.h" />
   </ItemGroup>
-
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <CompileAs>CompileAsC</CompileAs>
@@ -62,7 +59,6 @@
       <SubSystem>Console</SubSystem>
     </Link>
   </ItemDefinitionGroup>
-
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <CompileAs>CompileAsC</CompileAs>
@@ -78,6 +74,5 @@
       <OptimizeReferences>true</OptimizeReferences>
     </Link>
   </ItemDefinitionGroup>
-
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

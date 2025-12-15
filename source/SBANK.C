@@ -1,10 +1,10 @@
+#include "style.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <io.h>
 #include <fcntl.h>
 #include "path.h"
-#include "style.h"
 #include "dosutil.h"
 #include "sbank.h"
 #include "ibk.h"
@@ -14,9 +14,9 @@
 #include "sbutil.h"
 #include "sbopr.h"
 
-#define VERSION "1.51"
+#define VERSION "1.60"
 
-/* Copyright (c) 1991 by Jamie O'Connell */
+/* Copyright (c) 1991-2026 by Jamie O'Connell */
 /* Originally Designed and Written 91.01.13 by Jamie O'Connell */
 
 /* 
@@ -114,7 +114,7 @@ void main( int argc, char *argv[] ) {
      USHORT   num = 0;
      USHORT   nspec = 0;
      USHORT   oprs = 0;        /* composite collection of operations */
-     USHORT   attr = NORMALF;     
+     UNS      attr = NORMALF;     
      BOOLEAN  havefile = FALSE;
      BOOLEAN  haveinst = FALSE;     
      BOOLEAN  havebnk = FALSE;
@@ -171,7 +171,7 @@ void main( int argc, char *argv[] ) {
                     }
                }
           else {                     /* treat as control arg switch */
-               ctrlargp = strupr( strcpy( ctrlargp, argv [ii] ));
+               ctrlargp = _strupr( strcpy( ctrlargp, argv [ii] ));
                while (*(++ctrlargp)) { /* look at next char (1st is sw) */
                     switch (*ctrlargp) {
                     case '/':    /* ignore the switch delimiter */
@@ -192,7 +192,7 @@ void main( int argc, char *argv[] ) {
                          fbnk.mode |= O_RDWR;                               
                          oprs |= DEL;
                          break;
-// ***				case 'F':	 /* Find - Not implemented */
+//   				case 'F':	 /* Find - Not implemented */
 //						 fbnk.mode |= O_RDONLY;
 //						 oprs |= FIND;
 //						 break;

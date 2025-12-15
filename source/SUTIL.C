@@ -1,8 +1,8 @@
+#include "style.h"
 #include <stdio.h>
 #include <ctype.h>
 #include <string.h>
 #include <stdarg.h>
-#include "style.h"
 
 /* Copyright (c) 1991 by Renaissance Computing, Inc. */
 /* Designed & Written 1991 by Jamie O'Connell */
@@ -56,6 +56,5 @@ char *StrCatM( char *targ, char *src, ... ) {
      return( targ );
      }
 	  
-     
      
      

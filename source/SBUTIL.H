@@ -23,7 +23,7 @@ typedef struct {
         } HITLIST;
 
 extern BOOLEAN  Match( char *pat, char *targ);
-extern short    AnsYN( char *prompt );
+/* extern short    AnsYN(char* prompt); */
 extern HITLIST *CreateHitList( FILEINFO *fbnk );
 extern void     DestroyHitList( HITLIST *hl );
 extern BOOLEAN  BuildHitList( HITLIST *hl, char *ispec );
