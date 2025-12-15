@@ -39,8 +39,8 @@ typedef unsigned       UNS;
 typedef unsigned long  ULONG;
 typedef unsigned short USHORT;  /*       short and int              */
 
-#define CPNOTICE  " Copyright (c) 1991-1994 by Jamie O'Connell"
-#define CPNOTECUR " Copyright (c) 1994 by Jamie O'Connell"
+#define CPNOTICE  " Copyright (c) 1991-2025 by Jamie O'Connell"
+#define CPNOTECUR " Copyright (c) 2025 by Jamie O'Connell"
 
 /* The standard file handles */
 
