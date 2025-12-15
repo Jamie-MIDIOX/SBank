@@ -1,0 +1,27 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+tab_width = 4
+max_line_length = 120
+
+[*.{c,h,cpp,hpp}]
+indent_style = space
+indent_size = 4
+tab_width = 4
+charset = utf-8
+
+[*.md]
+trim_trailing_whitespace = false
+
+# Editor-specific overrides for Visual Studio
+[*.sln]
+end_of_line = crlf
+
+[*.vcxproj]
+end_of_line = crlf
