@@ -15,7 +15,31 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="SOURCE\**\*.c">
+    <ClCompile Include="SOURCE\DOSUTIL.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SOURCE\DOSUTIL2.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SOURCE\dosutil_win.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SOURCE\SBANK.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SOURCE\SBFIO.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SOURCE\SBFUTIL.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SOURCE\SBOPR.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SOURCE\SBUTIL.C">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SOURCE\SUTIL.C">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClInclude Include="SOURCE\**\*.h">
@@ -27,7 +51,6 @@
     <ClInclude Include="lib\**\*.h">
       <Filter>Lib Headers</Filter>
     </ClInclude>
-    <ClCompile Include="lib\dosutil_win.c" />
     <ClCompile Include="lib\**\*.c" />
     <ClCompile Include="*.c" />
     <ClCompile Include="*.c" />
@@ -37,7 +60,6 @@
     <ClCompile Include="lib\**\*.c">
       <Filter>Lib Source</Filter>
     </ClCompile>
-    <ClCompile Include="SOURCE\DOSUTIL.C" />
     <ClCompile Include="SOURCE\DOSUTIL2.C" />
     <ClCompile Include="SOURCE\dosutil_win.c" />
     <ClCompile Include="SOURCE\SBANK.C" />
@@ -153,6 +175,7 @@
     <ClCompile Include="SOURCE\**\*.c" />
     <ClCompile Include="SOURCE\**\*.c" />
     <ClCompile Include="SOURCE\**\*.c" />
+    <ClCompile Include="SOURCE\ABSPATH.C" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="*.h" />
@@ -246,16 +269,6 @@
     <ClInclude Include="SOURCE\SBUTIL.H" />
     <ClInclude Include="SOURCE\STYLE.H" />
     <ClInclude Include="SOURCE\SUTIL.H" />
-    <ClInclude Include="SOURCE\DOSUTIL.H" />
-    <ClInclude Include="SOURCE\IBK.H" />
-    <ClInclude Include="SOURCE\PATH.H" />
-    <ClInclude Include="SOURCE\SBANK.H" />
-    <ClInclude Include="SOURCE\SBFIO.H" />
-    <ClInclude Include="SOURCE\SBFUTIL.H" />
-    <ClInclude Include="SOURCE\SBOPR.H" />
-    <ClInclude Include="SOURCE\SBUTIL.H" />
-    <ClInclude Include="SOURCE\STYLE.H" />
-    <ClInclude Include="SOURCE\SUTIL.H" />
     <ClInclude Include="SOURCE\**\*.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -286,6 +299,16 @@
     <ClInclude Include="SOURCE\**\*.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="SOURCE\**\*.h" />
+    <ClInclude Include="SOURCE\**\*.h" />
+    <ClInclude Include="SOURCE\**\*.h" />
+    <ClInclude Include="SOURCE\**\*.h" />
+    <ClInclude Include="SOURCE\**\*.h" />
+    <ClInclude Include="SOURCE\**\*.h" />
+    <ClInclude Include="SOURCE\**\*.h" />
+    <ClInclude Include="SOURCE\**\*.h" />
+    <ClInclude Include="SOURCE\**\*.h" />
+    <ClInclude Include="SOURCE\**\*.h" />
     <ClInclude Include="SOURCE\**\*.h" />
     <ClInclude Include="SOURCE\**\*.h" />
     <ClInclude Include="SOURCE\**\*.h" />
